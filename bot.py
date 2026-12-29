@@ -18,7 +18,7 @@ def send(text):
         requests.post(f"{API}/sendMessage", json={"chat_id": chat_id, "text": text}, timeout=20)
 
 def get_data():
-    r = requests.get("https://api.binance.com/api/v3/klines",
+        r = requests.get("https://data-api.binance.vision/api/v3/klines",
         params={"symbol": "BTCUSDT", "interval": "15m", "limit": 100}, timeout=20)
     closes = [float(x[4]) for x in r.json()]
     price = closes[-1]
